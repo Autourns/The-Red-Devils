@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>The History of the Red Devils</title>
+<link rel="icon" type="image/svg+xml"href="reds.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #efe8da;
+    --maroon: #1a0505;
+    --red: #b91c2b;
+    --gold: #c9a227;
+    --ink: #141414;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--maroon);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+  }
+
+  .frame {
+    border: 14px solid var(--maroon);
+    background: var(--cream);
+    min-height: 100vh;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 26px 40px;
+    border-bottom: 1px solid rgba(20,20,20,0.15);
+  }
+
+  .wordmark {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 20px;
+    letter-spacing: 1px;
+  }
+
+  .nav-center {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #6b6459;
+  }
+
+  .nav-right {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 1px solid var(--ink);
+    padding: 8px 18px;
+    cursor: default;
+  }
+
+  .hero {
+    position: relative;
+    padding: 70px 40px 120px;
+    overflow: hidden;
+  }
+
+  .plaque-small {
+    position: absolute;
+    top: 30px;
+    left: 40px;
+    width: 100px; 
+    padding: 8px;
+    transform: rotate(-4deg);
+  }
+
+  .plaque-small svg { width: 100%; display: block; }
+
+  .plaque-small .cap {
+    text-align: center;
+    color: var(--gold);
+    font-size: 8px;
+    letter-spacing: 1px;
+    margin-top: 6px;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .hero-badge {
+    display: block;
+    margin: 0 auto;
+    width: 260px;
+  }
+
+  .hero-heading {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    line-height: 0.92;
+    font-size: clamp(48px, 9vw, 108px);
+    letter-spacing: -1px;
+    margin-top: -170px;
+    color: var(--ink);
+  }
+
+  .hero-heading .accent {
+    color: var(--red);
+    font-style: italic;
+    font-weight: 600;
+  }
+
+  .hero-meta {
+    display: flex;
+    justify-content: space-between;
+    max-width: 700px;
+    margin: 30px auto 0;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #6b6459;
+  }
+
+  .hero-sub {
+    max-width: 480px;
+    margin: 40px auto 0;
+    text-align: center;
+    font-size: 15px;
+    font-family: 'playfair Display', serif;
+    color: #4a453d;
+    line-height: 1.7;
+  }
+
+  .exhibition-strip {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--red);
+    color: var(--cream);
+    padding: 16px 26px;
+    max-width: 340px;
+  }
+
+  .exhibition-strip .tag {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.75;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .exhibition-strip .title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.2;
+  }
+
+  section {
+    padding: 90px 40px;
+    border-top: 1px solid rgba(20,20,20,0.12);
+  }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 50px;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .section-head .eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .section-head h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 40px;
+  }
+
+  .section-head .count {
+    font-size: 12px;
+    color: #6b6459;
+    letter-spacing: 1px;
+  }
+
+  .archive {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .plaque-row {
+    display: grid;
+    grid-template-columns: 140px 1px 1fr;
+    gap: 30px;
+    padding: 32px 0;
+    border-bottom: 1px solid rgba(20,20,20,0.12);
+  }
+
+  .plaque-row:first-child { padding-top: 0; }
+
+  .plaque-row .year {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 30px;
+    color: var(--ink);
+  }
+
+  .plaque-row .rule {
+    background: var(--gold);
+    width: 1px;
+  }
+
+  .plaque-row .plate-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .plaque-row p {
+    color: #4a453d;
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 560px;
+  }
+
+    /* ---------- Trofi Utama (spotlight) ---------- */
+.spotlight-stack {
+  max-width: 1000px;
+  margin: 0 auto 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.spotlight-panel {
+  position: relative;
+  min-height: 460px;
+  border-radius: 3px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  box-shadow: 0 30px 70px -20px rgba(0,0,0,0.55);
+  background-color: #170706;
+}
+
+.spotlight-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+}
+
+.spotlight-bg.active { opacity: 1; }
+
+.spotlight-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10,3,2,0.15) 0%, rgba(10,3,2,0.55) 55%, rgba(10,3,2,0.92) 100%);
+}
+
+.spotlight-content {
+  position: relative;
+  z-index: 2;
+  padding: 46px 42px;
+  color: var(--cream);
+  max-width: 560px;
+}
+
+.spotlight-eyebrow {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 12px;
+}
+
+.spotlight-content h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: clamp(32px, 4vw, 46px);
+  line-height: 1.05;
+  margin-bottom: 16px;
+}
+
+.spotlight-tagline {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.7;
+  color: rgba(239,232,218,0.78);
+  max-width: 460px;
+  margin-bottom: 24px;
+}
+
+.spotlight-years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.spotlight-years span {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--gold);
+  border: 1px solid rgba(201,162,39,0.45);
+  border-radius: 20px;
+  padding: 7px 14px;
+}
+
+@media (max-width: 640px) {
+  .spotlight-panel { min-height: 380px; }
+  .spotlight-content { padding: 32px 26px; }
+}
+  .exhibit {
+    background: var(--cream);
+    padding: 36px 24px;
+    text-align: center;
+  }
+
+  .exhibit .num {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 44px;
+    color: var(--maroon);
+  }
+
+  .exhibit .name {
+    margin-top: 10px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #6b6459;
+  }
+
+  .exhibit .plate {
+    margin-top: 16px;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--gold);
+    text-transform: uppercase;
+    border-top: 1px solid rgba(20,20,20,0.15);
+    padding-top: 12px;
+  }
+
+  .hall {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .hall-copy .eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    display: block;
+    margin-bottom: 14px;
+  }
+
+  .hall-copy h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 38px;
+    margin-bottom: 20px;
+  }
+
+  .hall-copy p {
+    color: #4a453d;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .hall-plate {
+    background: var(--maroon);
+    color: var(--cream);
+    padding: 36px;
+  }
+
+  .hall-plate .row {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(239,232,218,0.15);
+    font-size: 13px;
+  }
+
+  .hall-plate .row:last-child { border-bottom: none; }
+
+  .hall-plate .k {
+    color: rgba(239,232,218,0.5);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 10px;
+  }
+
+  .hall-plate .v {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+  }
+
+  footer {
+    padding: 50px 40px;
+    text-align: center;
+    border-top: 1px solid rgba(20,20,20,0.12);
+  }
+
+  footer .motto {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--red);
+    letter-spacing: 1px;
+  }
+
+  footer .fine {
+    margin-top: 14px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #8a8378;
+  }
+
+  @media (max-width: 720px) {
+    .collection-grid { grid-template-columns: repeat(2, 1fr); }
+    .hall { grid-template-columns: 1fr; }
+    .hero-heading { margin-top: -90px; }
+    .exhibition-strip { max-width: 260px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="frame">
+
+  <nav>
+    <div class="wordmark">M.U.F.C.</div>
+    <div class="nav-center">The Permanent Collection · Est. 1878</div>
+    <div class="nav-right">Archive</div>
+  </nav>
+
+  <div class="hero">
+    <div class="plaque-small">
+      <img src="small-badges.png" alt="Manchester United" style="width:100%; display:block;">
+      <div class="cap">Founded 1878</div>
+    </div>
+
+    <h1 class="hero-heading">
+      THE CLUB<br>
+      THAT <span class="accent">REFUSES</span><br>
+      TO DIE
+    </h1>
+
+    <img class="hero-badge" src="redevils.png" alt="Manchester United">
+
+    <div class="hero-meta">
+      <span>Old Trafford, Manchester</span>
+      <span>147 Years of History</span>
+    </div>
+
+    <p class="hero-sub">DARI DEPO KERETA API NEWTON HEALTH TAHUN 1878, HINGGA MENJADI SALAH SATU KLUB SEPAK BOLA Paling BERSEJARAH DI DUNIA — SEBUAH WARISAN YANG TERUS DITULIS.</p>
+
+    <div class="exhibition-strip">
+      <div>
+        <span class="tag">Koleksi Tetap</span>
+        <div class="title">Sir Alex Ferguson<br>Era — 1986–2013</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="archive">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Ruang Pameran I</span>
+        <h2>Arsip Sejarah</h2>
+      </div>
+      <span class="count">1878 — Sekarang</span>
+    </div>
+
+    <div class="archive">
+      <div class="plaque-row">
+        <div class="year">1878</div>
+        <div class="rule"></div>
+        <div>
+          <span class="plate-label">Kelahiran</span>
+          <p>Klub didirikan dengan nama Newton Heath LYR Football Club oleh para pekerja depo kereta api Lancashire and Yorkshire Railway.</p>
+        </div>
+      </div>
+      <div class="plaque-row">
+        <div class="year">1902</div>
+        <div class="rule"></div>
+        <div>
+          <span class="plate-label">Kelahiran Kembali</span>
+          <p>Klub berganti nama menjadi Manchester United, menandai babak baru dalam identitasnya.</p>
+        </div>
+      </div>
+      <div class="plaque-row">
+        <div class="year">1958</div>
+        <div class="rule"></div>
+        <div>
+          <span class="plate-label">Duka</span>
+          <p>Tragedi München menimpa skuad muda "Busby Babes" dalam kecelakaan pesawat, meninggalkan luka mendalam bagi klub dan kota Manchester.</p>
+        </div>
+      </div>
+      <div class="plaque-row">
+        <div class="year">1968</div>
+        <div class="rule"></div>
+        <div>
+          <span class="plate-label">Kebangkitan</span>
+          <p>Sepuluh tahun setelah tragedi München, klub meraih gelar Piala Champions Eropa pertama di bawah asuhan Sir Matt Busby.</p>
+        </div>
+      </div>
+      <div class="plaque-row">
+        <div class="year">1999</div>
+        <div class="rule"></div>
+        <div>
+          <span class="plate-label">Puncak</span>
+          <p>Treble bersejarah: Liga Primer, Piala FA, dan Liga Champions diraih dalam satu musim di bawah Sir Alex Ferguson.</p>
+        </div>
+      </div>
+      <div class="plaque-row">
+        <div class="year">2013</div>
+        <div class="rule"></div>
+        <div>
+          <span class="plate-label">Akhir Sebuah Era</span>
+          <p>Sir Alex Ferguson pensiun setelah lebih dari dua dekade membangun salah satu era paling sukses dalam sejarah klub.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="collection">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Ruang Pameran II</span>
+        <h2>Koleksi Trofi</h2>
+      </div>
+      <span class="count">Domestik &amp; Eropa</span>
+    </div>
+    <div class="spotlight-stack">
+  <article class="spotlight-panel">
+    <div class="spotlight-bg active" style="background-image: url('foto-champions-1.jpg');"></div>
+    <div class="spotlight-bg" style="background-image: url('foto-champions-2.jpg');"></div>
+    <div class="spotlight-overlay"></div>
+    <div class="spotlight-content">
+      <span class="spotlight-eyebrow">Trofi Utama · Eropa</span>
+      <h3>Liga Champions</h3>
+      <p class="spotlight-tagline">Julukannya "The Ears of Europe" — direbut dalam tiga era berbeda, dari Sir Matt Busby hingga Sir Alex Ferguson.</p>
+      <div class="spotlight-years">
+        <span>1968</span><span>1999</span><span>2008</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="spotlight-panel">
+    <div class="spotlight-bg active" style="background-image: url('foto-interkontinental-1.jpg');"></div>
+    <div class="spotlight-overlay"></div>
+    <div class="spotlight-content">
+      <span class="spotlight-eyebrow">Trofi Utama · Dunia</span>
+      <h3>Piala Interkontinental</h3>
+      <p class="spotlight-tagline">Status juara dunia antarklub, diraih usai menaklukkan Palmeiras di Tokyo tak lama setelah treble bersejarah 1999.</p>
+      <div class="spotlight-years">
+        <span>1999</span>
+      </div>
+    </div>
+  </article>
+</div>
+  </article>
+</div>
+    <div class="collection-grid">
+      <div class="exhibit">
+        <div class="num">20</div>
+        <div class="name">Liga Inggris</div>
+        <div class="plate">Rekor Terbanyak</div>
+      </div>
+      <div class="exhibit">
+        <div class="num">12</div>
+        <div class="name">Piala FA</div>
+        <div class="plate">Rekor Terbanyak</div>
+      </div>
+      <div class="exhibit">
+        <div class="num">6</div>
+        <div class="name">Piala Liga</div>
+        <div class="plate">EFL Cup</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hall">
+    <div class="hall">
+      <div class="hall-copy">
+        <span class="eyebrow">Ruang Pameran III</span>
+        <h2>The Theatre of Dreams</h2>
+        <p>Old Trafford telah menjadi kandang Manchester United sejak 1910. Julukannya lahir dari kata-kata Sir Bobby Charlton, mencerminkan suasana magis yang tercipta setiap kali klub bertanding di hadapan puluhan ribu suporternya.</p>
+      </div>
+      <div class="hall-plate">
+        <div class="row">
+          <span class="k">Kapasitas</span>
+          <span class="v">± 74.000</span>
+        </div>
+        <div class="row">
+          <span class="k">Lokasi</span>
+          <span class="v">Old Trafford</span>
+        </div>
+        <div class="row">
+          <span class="k">Digunakan Sejak</span>
+          <span class="v">1910</span>
+        </div>
+        <div class="row">
+          <span class="k">Julukan</span>
+          <span class="v">Theatre of Dreams</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="motto">Glory Glory Man United</div>
+    <div class="fine">The Permanent Collection · Manchester, England</div>
+  </footer>
+
+</div>
+<script>
+  document.querySelectorAll('.spotlight-panel').forEach(panel => {
+    const layers = panel.querySelectorAll('.spotlight-bg');
+    if (layers.length <= 1) return;
+    let idx = 0;
+    setInterval(() => {
+      layers[idx].classList.remove('active');
+      idx = (idx + 1) % layers.length;
+      layers[idx].classList.add('active');
+    }, 5000);
+  });
+</script>
+</body>
+</html>

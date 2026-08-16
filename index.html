@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Unofficial Manchester United Website</title>
+<link rel="icon" type="image/svg+xml" href="reds.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #efe8da;
+    --maroon: #1a0505;
+    --red: #b91c2b;
+    --gold: #c9a227;
+    --ink: #141414;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--cream);
+  }
+
+  .cover {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+  }
+  .bg-layer {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+  }
+
+  .bg-layer.active {
+    opacity: 1;
+  }
+  /* Lapisan gelap tipis biar teks tetap kebaca di atas foto apapun */
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(26,5,5,0.55) 0%, rgba(26,5,5,0.25) 35%, rgba(26,5,5,0.65) 100%);
+  }
+
+  .content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 34px 44px;
+  }
+
+  /* ---------- Nav atas ---------- */
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .tag-block {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    line-height: 1.6;
+    opacity: 0.85;
+  }
+
+  .tag-block .main {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    letter-spacing: 1px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .nav-links a {
+    color: var(--cream);
+    text-decoration: none;
+    opacity: 0.85;
+  }
+
+  .nav-links a:hover { opacity: 1; }
+
+  /* ---------- Teks tengah bergaya glossy ---------- */
+  .center-word {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-style: italic;
+    font-size: clamp(70px, 16vw, 220px);
+    letter-spacing: -2px;
+    color: transparent;
+    background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(201,162,39,0.5) 55%, rgba(255,255,255,0.15) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    text-shadow: 0 30px 60px rgba(0,0,0,0.35);
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.25));
+    white-space: nowrap;
+  }
+
+  /* ---------- Baris bawah ---------- */
+  .bottom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 30px;
+  }
+
+  .headline {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.05;
+    letter-spacing: -0.5px;
+    max-width: 480px;
+    text-transform: uppercase;
+  }
+
+  .meta-block {
+    text-align: right;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.8;
+    line-height: 1.8;
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+    padding: 12px 22px;
+    border: 1px solid rgba(239,232,218,0.5);
+    border-radius: 40px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .cta:hover {
+    background: rgba(239,232,218,0.12);
+    border-color: var(--gold);
+  }
+
+  .cta .arrow {
+    display: inline-block;
+    transform: translateY(-1px);
+  }
+
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .bottom-row { flex-direction: column; align-items: flex-start; }
+    .meta-block { text-align: left; margin-top: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="bg-layer active" style="background-image: url('hero-bg-1.jpg');"></div>
+  <div class="bg-layer" style="background-image: url('hero-bg-2.jpg');"></div>
+  <div class="bg-layer" style="background-image: url('hero-bg-3.jpg');"></div>
+  <div class="bg-layer" style="background-image: url('hero-bg-4.jpg');"></div>
+  <div class="overlay"></div>
+
+  <div class="center-word">united</div>
+
+  <div class="content">
+    <div class="top-row">
+      <div class="tag-block">
+        <div class="main">M.U.F.C.</div>
+        The Permanent Collection
+      </div>
+      <div class="nav-links">
+        <a href="manchester-united.html#archive">History</a>
+        <a href="manchester-united.html#collection">Trophies</a>
+        <a href="manchester-united.html#hall">Stadium</a>
+      </div>
+    </div>
+
+    <div class="bottom-row">
+      <div>
+        <h1 class="headline">The Club That Refuses To Die</h1>
+        <a class="cta" href="manchester-united.html">
+          <span>Masuk ke Koleksi</span>
+          <span class="arrow">→</span>
+        </a>
+      </div>
+      <div class="meta-block">
+        Est. 1878<br>
+        Old Trafford, Manchester<br>
+        147 Years of History
+      </div>
+    </div>
+  </div>
+</div>
+  <script>
+    const layers = document.querySelectorAll('.bg-layer');
+    let currentIndex = 0;
+
+    function nextSlide() {
+      layers[currentIndex].classList.remove('active');
+      currentIndex = (currentIndex + 1) % layers.length;
+      layers[currentIndex].classList.add('active');
+    }
+
+    setInterval(nextSlide, 5000);
+  </script>
+</body>
+</html>
